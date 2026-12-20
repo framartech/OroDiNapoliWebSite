@@ -25,8 +25,8 @@ const MAIL = 'info@panzarottofood.com';
     <div class="alone"></div>
     <svg class="dino-svg" viewBox="0 0 400 300" aria-hidden="true">
     <defs>
-      <pattern id="pelle" patternUnits="userSpaceOnUse" x="20" y="40" width="360" height="336"><image href="pelle.jpg" width="360" height="336" preserveAspectRatio="none"/></pattern>
-      <pattern id="pelle2" patternUnits="userSpaceOnUse" x="10" y="20" width="150" height="140"><image href="pelle.jpg" width="150" height="140" preserveAspectRatio="none" style="filter: brightness(.6) saturate(1.1)"/></pattern>
+      <radialGradient id="pelle" gradientUnits="userSpaceOnUse" cx="230" cy="95" r="210"><stop offset="0" stop-color="#e9a446"/><stop offset=".45" stop-color="#c8782c"/><stop offset=".8" stop-color="#9a4f1a"/><stop offset="1" stop-color="#6e3210"/></radialGradient>
+      <radialGradient id="pelle2" gradientUnits="userSpaceOnUse" cx="230" cy="120" r="190"><stop offset="0" stop-color="#b8682a"/><stop offset=".6" stop-color="#8a4318"/><stop offset="1" stop-color="#5a260b"/></radialGradient>
       <radialGradient id="occhio" cx="40%" cy="40%" r="60%"><stop offset="0" stop-color="#ffe37a"/><stop offset=".6" stop-color="#d98a00"/><stop offset="1" stop-color="#7a2a00"/></radialGradient>
       <linearGradient id="ombraPancia" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#2a0c02" stop-opacity="0"/><stop offset="1" stop-color="#2a0c02" stop-opacity=".55"/></linearGradient>
       <filter id="vol" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
