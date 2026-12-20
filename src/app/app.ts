@@ -25,58 +25,52 @@ const MAIL = 'info@panzarottofood.com';
     <div class="alone"></div>
     <svg class="dino-svg" viewBox="0 0 400 300" aria-hidden="true">
     <defs>
-      <pattern id="pelle" patternUnits="userSpaceOnUse" x="60" y="70" width="230" height="214"><image href="pelle.jpg" width="230" height="214" preserveAspectRatio="none"/></pattern>
-      <pattern id="pelle2" patternUnits="userSpaceOnUse" x="40" y="30" width="120" height="111"><image href="pelle.jpg" width="120" height="111" preserveAspectRatio="none" style="filter: brightness(.72) saturate(1.2)"/></pattern>
-      <radialGradient id="occhio" cx="40%" cy="40%" r="60%"><stop offset="0" stop-color="#fff6b0"/><stop offset=".5" stop-color="#ffb400"/><stop offset="1" stop-color="#c22a00"/></radialGradient>
-      <linearGradient id="foglia" x1="0" x2="1"><stop offset="0" stop-color="#2c5c1c"/><stop offset=".5" stop-color="#5d9a38"/><stop offset="1" stop-color="#244d16"/></linearGradient>
+      <pattern id="pelle" patternUnits="userSpaceOnUse" x="20" y="40" width="360" height="336"><image href="pelle.jpg" width="360" height="336" preserveAspectRatio="none"/></pattern>
+      <pattern id="pelle2" patternUnits="userSpaceOnUse" x="10" y="20" width="150" height="140"><image href="pelle.jpg" width="150" height="140" preserveAspectRatio="none" style="filter: brightness(.6) saturate(1.1)"/></pattern>
+      <radialGradient id="occhio" cx="40%" cy="40%" r="60%"><stop offset="0" stop-color="#ffe37a"/><stop offset=".6" stop-color="#d98a00"/><stop offset="1" stop-color="#7a2a00"/></radialGradient>
+      <linearGradient id="ombraPancia" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#2a0c02" stop-opacity="0"/><stop offset="1" stop-color="#2a0c02" stop-opacity=".55"/></linearGradient>
       <filter id="vol" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
-        <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="b"/>
-        <feSpecularLighting in="b" surfaceScale="7" specularConstant="1" specularExponent="16" lighting-color="#fff0c0" result="spec"><fePointLight class="luce" x="150" y="-40" z="170"/></feSpecularLighting>
-        <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
-        <feComposite in="SourceAlpha" in2="b" operator="arithmetic" k2="1.6" k3="-1.6" result="bordo"/>
-        <feFlood flood-color="#3a1204"/><feComposite in2="bordo" operator="in" result="ombraBordo"/>
-        <feMerge result="base"><feMergeNode in="SourceGraphic"/><feMergeNode in="ombraBordo"/></feMerge>
-        <feComposite in="base" in2="specIn" operator="arithmetic" k2="1" k3=".8"/>
+        <feGaussianBlur in="SourceAlpha" stdDeviation="6" result="b"/>
+        <feDiffuseLighting in="b" surfaceScale="5" diffuseConstant="1" lighting-color="#fff" result="luce"><feDistantLight azimuth="235" elevation="50"/></feDiffuseLighting>
+        <feComposite in="SourceGraphic" in2="luce" operator="arithmetic" k1="1.25" result="lit"/>
+        <feComposite in="SourceAlpha" in2="b" operator="arithmetic" k2="1.4" k3="-1.4" result="bordo"/>
+        <feFlood flood-color="#2a0c02" flood-opacity=".9"/><feComposite in2="bordo" operator="in" result="ombraBordo"/>
+        <feMerge result="m"><feMergeNode in="lit"/><feMergeNode in="ombraBordo"/></feMerge>
+        <feComposite in="m" in2="SourceAlpha" operator="in"/>
       </filter>
-      <filter id="bagliore" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     </defs>
-    <g class="ombra"><ellipse cx="205" cy="288" rx="120" ry="10" fill="rgba(0,0,0,.28)"/></g>
+    <g class="ombra"><ellipse cx="200" cy="284" rx="125" ry="9" fill="rgba(0,0,0,.3)"/></g>
     <g class="gamba g2" filter="url(#vol)">
-      <ellipse cx="228" cy="200" rx="22" ry="30" fill="url(#pelle2)"/>
-      <g transform="translate(0 0)"><path d="M222 226 L234 226 L233 258 L223 258 Z" fill="#e4d2b0"/><path d="M216 262 Q226 252 240 256 Q252 258 262 266 L266 272 L254 268 L256 276 L244 270 L242 278 L232 270 Q220 272 214 268 Z" fill="url(#pelle2)"/><g fill="#f3e6cc"><path d="M262 266 l7 7 l-6 -1z"/><path d="M254 270 l4 8 l-5 -2z"/><path d="M242 272 l2 8 l-4 -3z"/></g></g>
+      <path d="M206 168 Q236 160 244 190 Q248 212 236 224 L240 254 L226 256 L218 226 Q200 214 202 190 Z" fill="url(#pelle2)"/>
+      <path d="M214 258 Q226 250 242 254 Q254 257 264 266 L268 272 L256 268 L257 276 L246 270 L244 277 L234 270 Q220 272 212 266 Z" fill="url(#pelle2)"/>
+      <g fill="#e9dcc4"><path d="M264 266 l7 7 l-6 -1z"/><path d="M256 270 l3 8 l-5 -2z"/><path d="M244 272 l2 8 l-4 -3z"/></g>
     </g>
-    <g class="corpo"><g class="carne-v" filter="url(#vol)">
-      <path class="coda" d="M178 128 Q120 112 30 150 Q60 168 120 178 Q160 182 182 176 Z" fill="url(#pelle)"/>
-      <g class="cresta" fill="url(#foglia)">
-        <ellipse cx="70" cy="140" rx="11" ry="3.5" transform="rotate(-50 70 140)"/>
-        <ellipse cx="100" cy="128" rx="12" ry="3.5" transform="rotate(-60 100 128)"/>
-        <ellipse cx="132" cy="118" rx="13" ry="4" transform="rotate(-70 132 118)"/>
-        <ellipse cx="165" cy="106" rx="14" ry="4" transform="rotate(-80 165 106)"/>
-        <ellipse cx="198" cy="100" rx="14" ry="4" transform="rotate(-90 198 100)"/>
-        <ellipse cx="228" cy="96" rx="13" ry="4" transform="rotate(-100 228 96)"/>
-      </g>
-      <ellipse cx="205" cy="152" rx="78" ry="56" transform="rotate(-14 205 152)" fill="url(#pelle)"/>
-      
-      <path class="braccio" d="M262 150 Q282 156 286 170 L280 172 Q276 162 262 160 Z" fill="url(#pelle2)"/>
-      <g class="testa">
-        <path d="M232 112 Q236 70 268 60 Q300 50 340 58 Q362 63 360 80 L358 92 L252 112 Z" fill="url(#pelle)"/>
-        
-        <g class="denti" fill="#fff8e8">
-          <path d="M300 96 l5 10 l5 -11z"/><path d="M318 94 l5 10 l5 -11z"/><path d="M336 92 l4 9 l5 -10z"/><path d="M282 99 l5 9 l5 -10z"/>
+    <g class="corpo">
+      <g class="carne-v" filter="url(#vol)">
+        <path class="coda" d="M176 118 Q120 104 60 108 Q30 110 8 122 Q50 128 92 140 Q140 156 172 170 Z" fill="url(#pelle)"/>
+        <path d="M158 128 Q176 98 222 92 Q258 88 276 100 Q292 112 290 136 Q286 166 262 184 Q236 200 204 198 Q172 194 160 172 Q150 150 158 128 Z" fill="url(#pelle)"/>
+        <path d="M150 140 Q180 200 262 184 Q236 202 204 200 Q168 196 150 140 Z" fill="url(#ombraPancia)"/>
+        <path class="braccio" d="M268 150 Q284 150 290 160 L292 168 L287 165 L286 172 L282 166 L279 171 Q276 160 266 160 Z" fill="url(#pelle2)"/>
+        <g class="testa">
+          <path d="M250 118 Q244 84 266 68 Q290 54 330 56 Q356 58 368 70 Q374 82 368 94 L360 100 L262 120 Z" fill="url(#pelle)"/>
+          <path d="M290 66 Q306 58 322 64 L318 70 Q304 66 292 72 Z" fill="#2a0c02" opacity=".55"/>
+          <g class="denti" fill="#efe3c8">
+            <path d="M282 112 l4 10 l4 -11z"/><path d="M298 109 l4 11 l5 -12z"/><path d="M316 106 l4 10 l5 -11z"/><path d="M334 103 l4 9 l4 -10z"/><path d="M350 100 l3 8 l4 -9z"/>
+          </g>
+          <g class="mascella">
+            <path d="M260 120 L362 100 Q364 112 350 120 L276 136 Q262 134 260 120 Z" fill="url(#pelle2)" filter="url(#vol)"/>
+            <g fill="#efe3c8"><path d="M300 116 l4 -8 l5 8z"/><path d="M322 112 l4 -8 l5 8z"/><path d="M342 108 l3 -7 l4 7z"/></g>
+          </g>
+          <circle cx="310" cy="76" r="7.5" fill="#1a0602"/><circle class="iride" cx="310" cy="76" r="5.5" fill="url(#occhio)"/>
+          <ellipse class="pupilla" cx="311" cy="76" rx="1.5" ry="5" fill="#120804"/>
+          <circle cx="362" cy="76" r="2.2" fill="#2a0c02"/>
         </g>
-        <g class="mascella">
-          <path d="M250 112 L350 98 Q356 112 340 120 L262 128 Z" fill="url(#pelle2)"/><path d="M262 116 L344 106 L338 114 L266 122 Z" fill="#3a0c04"/>
-          <g fill="#fff8e8"><path d="M300 104 l4 -8 l5 8z"/><path d="M320 102 l4 -8 l5 8z"/></g>
-        </g>
-        <circle cx="302" cy="74" r="9" fill="#2a0a02"/><circle class="iride" cx="302" cy="74" r="7" fill="url(#occhio)" filter="url(#bagliore)"/><ellipse class="pupilla" cx="303" cy="74" rx="1.8" ry="6" fill="#120804"/><circle cx="299" cy="71" r="1.8" fill="#fff"/>
-        <path d="M290 63 L314 66" stroke="#5e230a" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="352" cy="74" r="2.5" fill="#5e230a"/>
       </g>
-    </g></g>
+    </g>
     <g class="gamba g1" filter="url(#vol)">
-      <ellipse cx="190" cy="202" rx="25" ry="33" fill="url(#pelle)"/>
-      
-      <g transform="translate(-38 4)"><path d="M222 226 L234 226 L233 258 L223 258 Z" fill="#f2e4c8"/><path d="M216 262 Q226 252 240 256 Q252 258 262 266 L266 272 L254 268 L256 276 L244 270 L242 278 L232 270 Q220 272 214 268 Z" fill="url(#pelle2)"/><g fill="#f3e6cc"><path d="M262 266 l7 7 l-6 -1z"/><path d="M254 270 l4 8 l-5 -2z"/><path d="M242 272 l2 8 l-4 -3z"/></g></g>
+      <path d="M166 160 Q200 148 212 180 Q218 206 204 220 L208 254 L192 256 L186 222 Q164 210 164 186 Z" fill="url(#pelle)"/>
+      <path d="M180 258 Q192 250 208 254 Q220 257 230 266 L234 272 L222 268 L223 276 L212 270 L210 277 L200 270 Q186 272 178 266 Z" fill="url(#pelle2)"/>
+      <g fill="#f0e4cc"><path d="M230 266 l7 7 l-6 -1z"/><path d="M222 270 l3 8 l-5 -2z"/><path d="M210 272 l2 8 l-4 -3z"/></g>
     </g>
   </svg>
     <svg class="vapore" viewBox="0 0 200 160" aria-hidden="true">
@@ -468,20 +462,20 @@ export class App implements AfterViewInit, OnDestroy {
     gsap.timeline()
       .to(corpo, { scale: 0.92, rotate: 3, transformOrigin: '50% 90%', duration: 0.12, ease: 'power2.in' })
       .to(corpo, { scale: 1.1, rotate: -4, duration: 0.18, ease: 'back.out(4)' })
-      .to(palco.querySelector('.mascella'), { rotate: 30, svgOrigin: '252 112', duration: 0.15, ease: 'power2.out' }, 0.12)
-      .to(palco.querySelector('.testa'), { rotate: -12, svgOrigin: '240 110', duration: 0.15 }, 0.12)
-      .to(palco.querySelectorAll('.iride'), { attr: { r: 9 }, duration: 0.12 }, 0.12)
+      .to(palco.querySelector('.mascella'), { rotate: 30, svgOrigin: '264 120', duration: 0.15, ease: 'power2.out' }, 0.12)
+      .to(palco.querySelector('.testa'), { rotate: -12, svgOrigin: '256 116', duration: 0.15 }, 0.12)
+      .to(palco.querySelectorAll('.iride'), { attr: { r: 7 }, duration: 0.12 }, 0.12)
       .to(palco.querySelector('.mascella'), { rotate: 0, duration: 0.4, ease: 'bounce.out' }, 1.1)
       .to(palco.querySelector('.testa'), { rotate: 0, duration: 0.4 }, 1.1)
-      .to(palco.querySelectorAll('.iride'), { attr: { r: 7 }, duration: 0.3 }, 1.1)
-      .to(palco.querySelector('.alone'), { opacity: 1, scale: 1.35, duration: 0.2 }, 0.12)
+      .to(palco.querySelectorAll('.iride'), { attr: { r: 5.5 }, duration: 0.3 }, 1.1)
+      .to(palco.querySelector('.alone'), { opacity: 0.6, scale: 1.2, duration: 0.2 }, 0.12)
       .fromTo(palco.querySelector('.grande-f'), { scale: 0, rotate: -20, opacity: 0 }, { scale: 1, rotate: -6, opacity: 1, duration: 0.4, ease: 'back.out(3)' }, 0.12)
       .fromTo(palco.querySelectorAll('.onde i'), { scale: 0.2, opacity: 0.9 }, { scale: 2.4, opacity: 0, stagger: 0.15, duration: 0.9, ease: 'power2.out' }, 0.12)
       .fromTo(corpo, { x: -4 }, { x: 4, duration: 0.04, repeat: 15, yoyo: true, ease: 'none' }, 0.3)
       .fromTo('#pollosauro', { x: -8 }, { x: 8, duration: 0.05, repeat: 9, yoyo: true, ease: 'none', clearProps: 'x' }, 0.12)
       .fromTo('#pollosauro .graffi path', { strokeDashoffset: 500 }, { strokeDashoffset: 0, stagger: 0.08, duration: 0.35, ease: 'power3.in' }, 0.2)
       .to(corpo, { scale: 1, rotate: 0, x: 0, duration: 0.6, ease: 'elastic.out(1, 0.5)' }, 1.1)
-      .to(palco.querySelector('.alone'), { opacity: 0.75, scale: 1, duration: 0.6 }, 1.1)
+      .to(palco.querySelector('.alone'), { opacity: 0.3, scale: 1, duration: 0.6 }, 1.1)
       .to(palco.querySelector('.grande-f'), { scale: 0, opacity: 0, duration: 0.3 }, 1.5);
   }
 
@@ -503,7 +497,7 @@ export class App implements AfterViewInit, OnDestroy {
   private braci(box: HTMLElement): void {
     const b = box.querySelector<HTMLElement>('.braci');
     if (!b) return;
-    gsap.to({}, { duration: 0.28, repeat: -1, onRepeat: () => {
+    gsap.to({}, { duration: 0.7, repeat: -1, onRepeat: () => {
       const i = document.createElement('i'); i.className = 'brace';
       b.appendChild(i);
       gsap.fromTo(i, { x: gsap.utils.random(-90, 90), y: 40, opacity: 0, scale: gsap.utils.random(0.5, 1.2) },
@@ -593,8 +587,8 @@ export class App implements AfterViewInit, OnDestroy {
     const palco = root.querySelector<HTMLElement>('.palco')!;
     const g1 = dino.querySelector('.g1'), g2 = dino.querySelector('.g2'), corpo = dino.querySelector('.corpo');
     const passo = gsap.timeline({ repeat: -1, paused: true })
-      .fromTo(g1, { rotate: 24 }, { rotate: -24, svgOrigin: '190 185', duration: 0.3, ease: 'sine.inOut' })
-      .fromTo(g2, { rotate: -24 }, { rotate: 24, svgOrigin: '228 185', duration: 0.3, ease: 'sine.inOut' }, 0)
+      .fromTo(g1, { rotate: 24 }, { rotate: -24, svgOrigin: '190 175', duration: 0.3, ease: 'sine.inOut' })
+      .fromTo(g2, { rotate: -24 }, { rotate: 24, svgOrigin: '224 178', duration: 0.3, ease: 'sine.inOut' }, 0)
       .to(corpo, { y: -8, rotate: -2, svgOrigin: '200 200', duration: 0.15, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 0)
       .call(() => this.impronta(dino, impronte, palco), [], 0.28)
       .to(g1, { rotate: 24, duration: 0.3, ease: 'sine.inOut' })
@@ -608,8 +602,8 @@ export class App implements AfterViewInit, OnDestroy {
       .to(dino, { x: () => w() * 0.42, duration: 5.5, ease: 'none' })
       .call(() => { passo.pause(); })
       .to(corpo, { y: 0, rotate: 0, duration: 0.12 })
-      .to(dino.querySelector('.mascella'), { rotate: 28, svgOrigin: '252 112', duration: 0.15 })
-      .to(dino.querySelector('.testa'), { rotate: -10, svgOrigin: '240 110', duration: 0.15 }, '<')
+      .to(dino.querySelector('.mascella'), { rotate: 28, svgOrigin: '264 120', duration: 0.15 })
+      .to(dino.querySelector('.testa'), { rotate: -10, svgOrigin: '256 116', duration: 0.15 }, '<')
       .call(() => this.schizzi(dino.querySelector<HTMLElement>('.pollo-vero')!, 10), [], '<')
       .fromTo(dino.querySelector('.fumetto'), { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(3)' }, '<')
       .fromTo('#contatti', { x: -5 }, { x: 5, duration: 0.05, repeat: 7, yoyo: true, ease: 'none', clearProps: 'x' }, '<')
@@ -641,8 +635,7 @@ export class App implements AfterViewInit, OnDestroy {
     gsap.to(box.querySelector('.corpo'), { scaleY: 1.03, svgOrigin: '200 200', duration: 1.4, yoyo: true, repeat: -1, ease: 'sine.inOut' });
     gsap.to(box.querySelector('.coda'), { rotate: -6, svgOrigin: '180 150', duration: 1.1, yoyo: true, repeat: -1, ease: 'sine.inOut' });
     gsap.to(box.querySelector('.pupilla'), { attr: { ry: 0.6 }, duration: 0.08, repeat: -1, repeatDelay: 3.2, yoyo: true });
-    gsap.to(box.querySelector('.alone'), { opacity: 0.95, scale: 1.08, duration: 0.9, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-    gsap.fromTo(document.querySelector('#vol .luce'), { attr: { x: 60 } }, { attr: { x: 340 }, duration: 3.5, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+    gsap.to(box.querySelector('.alone'), { opacity: 0.4, scale: 1.05, duration: 0.9, yoyo: true, repeat: -1, ease: 'sine.inOut' });
     this.braci(box);
   }
 

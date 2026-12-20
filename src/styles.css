@@ -345,7 +345,7 @@ button { font: inherit; cursor: pointer; }
 
 /* Pollosauro fotografico */
 .pollo-vero { position: relative; aspect-ratio: 504 / 607; }
-.pollo-vero .alone { position: absolute; inset: -18% -22%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,190,60,.85), rgba(255,120,20,.45) 45%, rgba(227,32,27,.15) 70%, transparent); filter: blur(8px); opacity: .75; z-index: 0; }
+.pollo-vero .alone { position: absolute; inset: -18% -22%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,190,60,.85), rgba(255,120,20,.45) 45%, rgba(227,32,27,.15) 70%, transparent); filter: blur(8px); opacity: .3; z-index: 0; }
 .pollo-vero .ombra-p { position: absolute; left: 12%; right: 12%; bottom: -6%; height: 9%; border-radius: 50%; background: radial-gradient(closest-side, rgba(18,10,6,.75), transparent); opacity: .6; z-index: 0; }
 .pollo-vero .corpo-p { position: absolute; inset: 0; z-index: 2; transform-origin: 50% 90%; }
 .pollo-vero .carne { display: block; width: 100%; height: 100%; filter: drop-shadow(0 18px 18px rgba(18,10,6,.55)) drop-shadow(0 0 22px rgba(255,170,40,.55)) saturate(1.08); }
@@ -370,7 +370,7 @@ button { font: inherit; cursor: pointer; }
 
 /* Pollosauro ibrido: T-rex con la pelle vera del pollo */
 .pollo-vero.dino-box { aspect-ratio: 4 / 3; }
-.dino-box .dino-svg { position: relative; z-index: 2; display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 14px 14px rgba(18,10,6,.5)) drop-shadow(0 0 18px rgba(255,160,40,.45)); }
+.dino-box .dino-svg { position: relative; z-index: 2; display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 12px 10px rgba(18,10,6,.5)); }
 .dino-cammina .dino-box .dino-svg { transform: scaleX(-1); }
 .dino-box .vapore { left: 40%; width: 45%; top: -22%; }
 .dino-box .braci { left: 52%; top: 55%; }
