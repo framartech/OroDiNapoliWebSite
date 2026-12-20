@@ -127,7 +127,7 @@ button { font: inherit; cursor: pointer; }
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 30'%3E%3Cg fill='%238f0f0b'%3E%3Cellipse cx='17' cy='22' rx='8' ry='7'/%3E%3Cpath d='M17 15 L14 2 L20 2Z'/%3E%3Cpath d='M12 17 L2 7 L7 4Z'/%3E%3Cpath d='M22 17 L32 7 L27 4Z'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
   rotate: -90deg;
 }
-.dino-cammina { position: absolute; left: 0; bottom: 6px; width: 150px; transform: translateX(110vw); }
+.dino-cammina { position: absolute; left: 0; bottom: 0; width: 230px; transform: translateX(110vw); }
 .fumetto {
   position: absolute; font-family: 'Anton', sans-serif; text-transform: uppercase; color: var(--nero); background: #fff;
   border: 3px solid var(--nero); border-radius: 16px; padding: 4px 14px; font-size: 28px; box-shadow: 4px 4px 0 var(--rosso);
@@ -172,7 +172,7 @@ button { font: inherit; cursor: pointer; }
 .sauro-testo .nota.chiara { color: #ffe9d6; }
 .sauro-testo .btn { margin: 16px 0 6px; }
 .sauro-palco { position: relative; aspect-ratio: 4 / 3; }
-.dino-fermo { position: relative; z-index: 2; width: min(66%, 360px); margin: 8% auto 0; }
+.dino-fermo { position: relative; z-index: 2; width: 100%; }
 .onde { position: absolute; left: 82%; top: 30%; z-index: 1; }
 .onde i { position: absolute; width: 140px; height: 140px; margin: -70px; border-radius: 50%; border: 6px solid var(--patata-chiara); opacity: 0; }
 .grande-f { left: auto; right: -10px; top: -10px; font-size: clamp(34px, 5vw, 64px); box-shadow: 6px 6px 0 var(--nero); background: var(--patata-chiara); }
@@ -313,7 +313,7 @@ button { font: inherit; cursor: pointer; }
   .numeri li { padding: 8px 12px; }
   .numeri b { font-size: 28px; }
   .palco { height: 150px; }
-  .dino-cammina { width: 115px; }
+  .dino-cammina { width: 170px; }
   .mega { -webkit-text-stroke-width: 2px; }
   .rosso-street, .bianco, .giallo-t { -webkit-text-stroke-width: 2px; text-shadow: 4px 4px 0 var(--nero); }
   .bianco, .giallo-t { text-shadow: 4px 4px 0 var(--rosso); }
@@ -367,3 +367,10 @@ button { font: inherit; cursor: pointer; }
 .dino-cammina .pollo-vero .vapore { display: none; }
 .impronte .polvere { position: absolute; bottom: 4px; width: 26px; height: 18px; margin-left: -13px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,235,200,.75), transparent); pointer-events: none; }
 @media (prefers-reduced-motion: reduce) { .pollo-vero .lucido, .pollo-vero .vapore path { animation: none; } }
+
+/* Pollosauro ibrido: T-rex con la pelle vera del pollo */
+.pollo-vero.dino-box { aspect-ratio: 4 / 3; }
+.dino-box .dino-svg { position: relative; z-index: 2; display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 14px 14px rgba(18,10,6,.5)) drop-shadow(0 0 18px rgba(255,160,40,.45)); }
+.dino-cammina .dino-box .dino-svg { transform: scaleX(-1); }
+.dino-box .vapore { left: 40%; width: 45%; top: -22%; }
+.dino-box .braci { left: 52%; top: 55%; }

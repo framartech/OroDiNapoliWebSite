@@ -19,16 +19,66 @@ const MAIL = 'info@panzarottofood.com';
   selector: 'app-root',
   imports: [NgTemplateOutlet],
   template: `
-<!-- Il Pollosauro: il vero pollo allo spiedo di Panzarotto (scontornato dal reel), con luce, vapore e braci -->
+<!-- Il Pollosauro: T-rex fatto di pollo allo spiedo, con la pelle vera del pollo di Panzarotto come texture -->
 <ng-template #dino>
-  <div class="pollo-vero" style="--pollo: url(pollosauro.png)">
+  <div class="pollo-vero dino-box">
     <div class="alone"></div>
-    <div class="ombra-p"></div>
-    <div class="corpo-p">
-      <img class="carne" src="pollosauro.png" alt="" width="504" height="607" loading="lazy">
-      <div class="lucido"></div>
-      <div class="sugo"></div>
-    </div>
+    <svg class="dino-svg" viewBox="0 0 400 300" aria-hidden="true">
+    <defs>
+      <pattern id="pelle" patternUnits="userSpaceOnUse" x="60" y="70" width="230" height="214"><image href="pelle.jpg" width="230" height="214" preserveAspectRatio="none"/></pattern>
+      <pattern id="pelle2" patternUnits="userSpaceOnUse" x="40" y="30" width="120" height="111"><image href="pelle.jpg" width="120" height="111" preserveAspectRatio="none" style="filter: brightness(.72) saturate(1.2)"/></pattern>
+      <radialGradient id="occhio" cx="40%" cy="40%" r="60%"><stop offset="0" stop-color="#fff6b0"/><stop offset=".5" stop-color="#ffb400"/><stop offset="1" stop-color="#c22a00"/></radialGradient>
+      <linearGradient id="foglia" x1="0" x2="1"><stop offset="0" stop-color="#2c5c1c"/><stop offset=".5" stop-color="#5d9a38"/><stop offset="1" stop-color="#244d16"/></linearGradient>
+      <filter id="vol" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="b"/>
+        <feSpecularLighting in="b" surfaceScale="7" specularConstant="1" specularExponent="16" lighting-color="#fff0c0" result="spec"><fePointLight class="luce" x="150" y="-40" z="170"/></feSpecularLighting>
+        <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
+        <feComposite in="SourceAlpha" in2="b" operator="arithmetic" k2="1.6" k3="-1.6" result="bordo"/>
+        <feFlood flood-color="#3a1204"/><feComposite in2="bordo" operator="in" result="ombraBordo"/>
+        <feMerge result="base"><feMergeNode in="SourceGraphic"/><feMergeNode in="ombraBordo"/></feMerge>
+        <feComposite in="base" in2="specIn" operator="arithmetic" k2="1" k3=".8"/>
+      </filter>
+      <filter id="bagliore" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3" result="g"/><feMerge><feMergeNode in="g"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <g class="ombra"><ellipse cx="205" cy="288" rx="120" ry="10" fill="rgba(0,0,0,.28)"/></g>
+    <g class="gamba g2" filter="url(#vol)">
+      <ellipse cx="228" cy="200" rx="22" ry="30" fill="url(#pelle2)"/>
+      <g transform="translate(0 0)"><path d="M222 226 L234 226 L233 258 L223 258 Z" fill="#e4d2b0"/><path d="M216 262 Q226 252 240 256 Q252 258 262 266 L266 272 L254 268 L256 276 L244 270 L242 278 L232 270 Q220 272 214 268 Z" fill="url(#pelle2)"/><g fill="#f3e6cc"><path d="M262 266 l7 7 l-6 -1z"/><path d="M254 270 l4 8 l-5 -2z"/><path d="M242 272 l2 8 l-4 -3z"/></g></g>
+    </g>
+    <g class="corpo"><g class="carne-v" filter="url(#vol)">
+      <path class="coda" d="M178 128 Q120 112 30 150 Q60 168 120 178 Q160 182 182 176 Z" fill="url(#pelle)"/>
+      <g class="cresta" fill="url(#foglia)">
+        <ellipse cx="70" cy="140" rx="11" ry="3.5" transform="rotate(-50 70 140)"/>
+        <ellipse cx="100" cy="128" rx="12" ry="3.5" transform="rotate(-60 100 128)"/>
+        <ellipse cx="132" cy="118" rx="13" ry="4" transform="rotate(-70 132 118)"/>
+        <ellipse cx="165" cy="106" rx="14" ry="4" transform="rotate(-80 165 106)"/>
+        <ellipse cx="198" cy="100" rx="14" ry="4" transform="rotate(-90 198 100)"/>
+        <ellipse cx="228" cy="96" rx="13" ry="4" transform="rotate(-100 228 96)"/>
+      </g>
+      <ellipse cx="205" cy="152" rx="78" ry="56" transform="rotate(-14 205 152)" fill="url(#pelle)"/>
+      
+      <path class="braccio" d="M262 150 Q282 156 286 170 L280 172 Q276 162 262 160 Z" fill="url(#pelle2)"/>
+      <g class="testa">
+        <path d="M232 112 Q236 70 268 60 Q300 50 340 58 Q362 63 360 80 L358 92 L252 112 Z" fill="url(#pelle)"/>
+        
+        <g class="denti" fill="#fff8e8">
+          <path d="M300 96 l5 10 l5 -11z"/><path d="M318 94 l5 10 l5 -11z"/><path d="M336 92 l4 9 l5 -10z"/><path d="M282 99 l5 9 l5 -10z"/>
+        </g>
+        <g class="mascella">
+          <path d="M250 112 L350 98 Q356 112 340 120 L262 128 Z" fill="url(#pelle2)"/><path d="M262 116 L344 106 L338 114 L266 122 Z" fill="#3a0c04"/>
+          <g fill="#fff8e8"><path d="M300 104 l4 -8 l5 8z"/><path d="M320 102 l4 -8 l5 8z"/></g>
+        </g>
+        <circle cx="302" cy="74" r="9" fill="#2a0a02"/><circle class="iride" cx="302" cy="74" r="7" fill="url(#occhio)" filter="url(#bagliore)"/><ellipse class="pupilla" cx="303" cy="74" rx="1.8" ry="6" fill="#120804"/><circle cx="299" cy="71" r="1.8" fill="#fff"/>
+        <path d="M290 63 L314 66" stroke="#5e230a" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="352" cy="74" r="2.5" fill="#5e230a"/>
+      </g>
+    </g></g>
+    <g class="gamba g1" filter="url(#vol)">
+      <ellipse cx="190" cy="202" rx="25" ry="33" fill="url(#pelle)"/>
+      
+      <g transform="translate(-38 4)"><path d="M222 226 L234 226 L233 258 L223 258 Z" fill="#f2e4c8"/><path d="M216 262 Q226 252 240 256 Q252 258 262 266 L266 272 L254 268 L256 276 L244 270 L242 278 L232 270 Q220 272 214 268 Z" fill="url(#pelle2)"/><g fill="#f3e6cc"><path d="M262 266 l7 7 l-6 -1z"/><path d="M254 270 l4 8 l-5 -2z"/><path d="M242 272 l2 8 l-4 -3z"/></g></g>
+    </g>
+  </svg>
     <svg class="vapore" viewBox="0 0 200 160" aria-hidden="true">
       <path d="M60 150 C40 120 80 100 60 70 C45 45 75 30 65 5"/>
       <path d="M100 150 C120 120 80 95 105 65 C125 40 90 25 100 0"/>
@@ -413,11 +463,17 @@ export class App implements AfterViewInit, OnDestroy {
     const root = this.host.nativeElement as HTMLElement;
     const palco = root.querySelector('.sauro-palco');
     if (!palco) return;
-    const corpo = palco.querySelector('.corpo-p');
-    this.schizzi(palco.querySelector<HTMLElement>('.pollo-vero')!, 18);
+    const corpo = palco.querySelector('.dino-svg');
+    this.schizzi(palco.querySelector<HTMLElement>('.pollo-vero')!, 22);
     gsap.timeline()
-      .to(corpo, { scale: 0.9, rotate: 3, duration: 0.12, ease: 'power2.in' })
-      .to(corpo, { scale: 1.14, rotate: -5, duration: 0.18, ease: 'back.out(4)' })
+      .to(corpo, { scale: 0.92, rotate: 3, transformOrigin: '50% 90%', duration: 0.12, ease: 'power2.in' })
+      .to(corpo, { scale: 1.1, rotate: -4, duration: 0.18, ease: 'back.out(4)' })
+      .to(palco.querySelector('.mascella'), { rotate: 30, svgOrigin: '252 112', duration: 0.15, ease: 'power2.out' }, 0.12)
+      .to(palco.querySelector('.testa'), { rotate: -12, svgOrigin: '240 110', duration: 0.15 }, 0.12)
+      .to(palco.querySelectorAll('.iride'), { attr: { r: 9 }, duration: 0.12 }, 0.12)
+      .to(palco.querySelector('.mascella'), { rotate: 0, duration: 0.4, ease: 'bounce.out' }, 1.1)
+      .to(palco.querySelector('.testa'), { rotate: 0, duration: 0.4 }, 1.1)
+      .to(palco.querySelectorAll('.iride'), { attr: { r: 7 }, duration: 0.3 }, 1.1)
       .to(palco.querySelector('.alone'), { opacity: 1, scale: 1.35, duration: 0.2 }, 0.12)
       .fromTo(palco.querySelector('.grande-f'), { scale: 0, rotate: -20, opacity: 0 }, { scale: 1, rotate: -6, opacity: 1, duration: 0.4, ease: 'back.out(3)' }, 0.12)
       .fromTo(palco.querySelectorAll('.onde i'), { scale: 0.2, opacity: 0.9 }, { scale: 2.4, opacity: 0, stagger: 0.15, duration: 0.9, ease: 'power2.out' }, 0.12)
@@ -530,35 +586,35 @@ export class App implements AfterViewInit, OnDestroy {
     window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
   }
 
-  /** Il Pollosauro attraversa il fondo pagina a saltelli: cammina, lascia impronte, si ferma, ruggisce, riparte. */
+  /** Il Pollosauro attraversa il fondo pagina: cammina, lascia impronte, si ferma, ruggisce, riparte. */
   private passeggiata(root: HTMLElement): void {
     const dino = root.querySelector<HTMLElement>('.dino-cammina')!;
     const impronte = root.querySelector<HTMLElement>('.impronte')!;
     const palco = root.querySelector<HTMLElement>('.palco')!;
-    const corpo = dino.querySelector('.corpo-p'), ombra = dino.querySelector('.ombra-p');
+    const g1 = dino.querySelector('.g1'), g2 = dino.querySelector('.g2'), corpo = dino.querySelector('.corpo');
     const passo = gsap.timeline({ repeat: -1, paused: true })
-      .to(corpo, { y: -26, rotate: -7, scaleY: 1.04, scaleX: 0.97, duration: 0.2, ease: 'power2.out' })
-      .to(ombra, { scale: 0.7, opacity: 0.35, duration: 0.2, ease: 'power2.out' }, 0)
-      .to(corpo, { y: 0, rotate: 2, scaleY: 0.93, scaleX: 1.06, duration: 0.16, ease: 'power2.in' })
-      .to(ombra, { scale: 1, opacity: 0.6, duration: 0.16, ease: 'power2.in' }, '<')
-      .call(() => this.impronta(dino, impronte, palco))
-      .to(corpo, { y: -26, rotate: 7, scaleY: 1.04, scaleX: 0.97, duration: 0.2, ease: 'power2.out' })
-      .to(ombra, { scale: 0.7, opacity: 0.35, duration: 0.2, ease: 'power2.out' }, '<')
-      .to(corpo, { y: 0, rotate: -2, scaleY: 0.93, scaleX: 1.06, duration: 0.16, ease: 'power2.in' })
-      .to(ombra, { scale: 1, opacity: 0.6, duration: 0.16, ease: 'power2.in' }, '<')
-      .call(() => this.impronta(dino, impronte, palco));
+      .fromTo(g1, { rotate: 24 }, { rotate: -24, svgOrigin: '190 185', duration: 0.3, ease: 'sine.inOut' })
+      .fromTo(g2, { rotate: -24 }, { rotate: 24, svgOrigin: '228 185', duration: 0.3, ease: 'sine.inOut' }, 0)
+      .to(corpo, { y: -8, rotate: -2, svgOrigin: '200 200', duration: 0.15, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 0)
+      .call(() => this.impronta(dino, impronte, palco), [], 0.28)
+      .to(g1, { rotate: 24, duration: 0.3, ease: 'sine.inOut' })
+      .to(g2, { rotate: -24, duration: 0.3, ease: 'sine.inOut' }, '<')
+      .to(corpo, { y: -8, rotate: 2, duration: 0.15, yoyo: true, repeat: 1, ease: 'sine.inOut' }, '<')
+      .call(() => this.impronta(dino, impronte, palco), [], '>-0.02');
     const w = () => palco.clientWidth;
     gsap.timeline({ repeat: -1, paused: true, scrollTrigger: { trigger: palco, start: 'top 95%', toggleActions: 'play pause resume pause' } })
       .set(dino, { x: () => w() + 40 })
       .call(() => { passo.play(); })
       .to(dino, { x: () => w() * 0.42, duration: 5.5, ease: 'none' })
       .call(() => { passo.pause(); })
-      .to(corpo, { y: 0, rotate: 0, scaleX: 1, scaleY: 1, duration: 0.15 })
-      .to(corpo, { scale: 1.15, rotate: -6, duration: 0.18, ease: 'back.out(4)' })
+      .to(corpo, { y: 0, rotate: 0, duration: 0.12 })
+      .to(dino.querySelector('.mascella'), { rotate: 28, svgOrigin: '252 112', duration: 0.15 })
+      .to(dino.querySelector('.testa'), { rotate: -10, svgOrigin: '240 110', duration: 0.15 }, '<')
       .call(() => this.schizzi(dino.querySelector<HTMLElement>('.pollo-vero')!, 10), [], '<')
       .fromTo(dino.querySelector('.fumetto'), { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(3)' }, '<')
       .fromTo('#contatti', { x: -5 }, { x: 5, duration: 0.05, repeat: 7, yoyo: true, ease: 'none', clearProps: 'x' }, '<')
-      .to(corpo, { scale: 1, rotate: 0, duration: 0.5, ease: 'elastic.out(1, 0.5)' }, '+=0.9')
+      .to(dino.querySelector('.mascella'), { rotate: 0, duration: 0.3, ease: 'bounce.out' }, '+=0.9')
+      .to(dino.querySelector('.testa'), { rotate: 0, duration: 0.3 }, '<')
       .to(dino.querySelector('.fumetto'), { scale: 0, opacity: 0, duration: 0.25 }, '<')
       .call(() => { passo.play(); })
       .to(dino, { x: -260, duration: 5.5, ease: 'none' })
@@ -580,11 +636,13 @@ export class App implements AfterViewInit, OnDestroy {
     }
   }
 
-  /** Il Pollosauro grande galleggia sulla brace, con alone caldo e braci che salgono. */
+  /** Il Pollosauro grande respira, muove la coda, sbatte l'occhio; la luce scorre sulla pelle e salgono le braci. */
   private idle(box: HTMLElement): void {
-    gsap.to(box.querySelector('.corpo-p'), { y: -10, rotate: 1.5, duration: 1.6, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-    gsap.to(box.querySelector('.ombra-p'), { scale: 0.88, opacity: 0.45, duration: 1.6, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+    gsap.to(box.querySelector('.corpo'), { scaleY: 1.03, svgOrigin: '200 200', duration: 1.4, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+    gsap.to(box.querySelector('.coda'), { rotate: -6, svgOrigin: '180 150', duration: 1.1, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+    gsap.to(box.querySelector('.pupilla'), { attr: { ry: 0.6 }, duration: 0.08, repeat: -1, repeatDelay: 3.2, yoyo: true });
     gsap.to(box.querySelector('.alone'), { opacity: 0.95, scale: 1.08, duration: 0.9, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+    gsap.fromTo(document.querySelector('#vol .luce'), { attr: { x: 60 } }, { attr: { x: 340 }, duration: 3.5, yoyo: true, repeat: -1, ease: 'sine.inOut' });
     this.braci(box);
   }
 
