@@ -120,7 +120,8 @@ button { font: inherit; cursor: pointer; }
 .numeri b { font-family: 'Anton', sans-serif; font-weight: 400; font-size: 36px; line-height: 1; color: var(--rosso); }
 .numeri span { font-size: 13px; line-height: 1.35; font-weight: 500; }
 .numeri b span { font-size: inherit; font-weight: inherit; }
-.palco { grid-column: 1 / -1; position: relative; height: 190px; margin: 0 calc(-1 * clamp(16px, 5vw, 72px)); border-top: 4px dashed rgba(18, 10, 6, .35); background: linear-gradient(transparent, rgba(217, 138, 11, .4)); }
+.palco { position: relative; height: 200px; margin: 60px calc(-1 * clamp(16px, 5vw, 72px)) calc(-1 * clamp(80px, 10vw, 140px)); border-bottom: 10px solid var(--nero); background: linear-gradient(transparent, rgba(0,0,0,.18)); }
+.palco .fumetto { left: -150px; top: -30px; font-size: 22px; }
 .impronte i {
   position: absolute; bottom: 14px; width: 34px; height: 30px; margin-left: -17px; opacity: 0;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 30'%3E%3Cg fill='%238f0f0b'%3E%3Cellipse cx='17' cy='22' rx='8' ry='7'/%3E%3Cpath d='M17 15 L14 2 L20 2Z'/%3E%3Cpath d='M12 17 L2 7 L7 4Z'/%3E%3Cpath d='M22 17 L32 7 L27 4Z'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
@@ -326,11 +327,20 @@ button { font: inherit; cursor: pointer; }
   .dino-cammina { transform: translateX(40vw); }
   .graffi path { stroke-dashoffset: 0; }
 }
-@media (min-width: 1001px) {
-  .hero { padding-bottom: 60px; min-height: 0; }
-  .palco { border-top: 0 !important; background: none !important; }
-  .palco { position: absolute; left: 0; right: 0; bottom: 0; height: 170px; margin: 0; z-index: 3; pointer-events: none; }
-}
+@media (min-width: 1001px) { .hero { padding-bottom: 80px; min-height: 0; } }
 @media (max-width: 640px) {
   .adesivo1 { font-size: 17px; right: -8px; top: -14px; }
 }
+
+/* HERO: raggi, fumo, scintille */
+.raggi { position: absolute; inset: -40%; z-index: -1; border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(255, 212, 90, .75) 0 10deg, transparent 10deg 20deg);
+  -webkit-mask: radial-gradient(circle, #000 30%, transparent 68%); mask: radial-gradient(circle, #000 30%, transparent 68%); }
+.fumo { position: absolute; z-index: 5; width: 60%; left: 20%; top: 8%; pointer-events: none; overflow: visible; }
+.fumo path { fill: none; stroke: rgba(255, 255, 255, .9); stroke-width: 7; stroke-linecap: round; filter: blur(3px); }
+.hero { isolation: isolate; }
+.scintille { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.scintille i { position: absolute; bottom: -10px; border-radius: 50%; background: var(--rosso); box-shadow: 0 0 10px 2px var(--arancio); animation: sale linear infinite; opacity: 0; }
+.scintille i:nth-child(3n) { background: #fff6c8; }
+@keyframes sale { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate(var(--dx), -100vh); opacity: 0; } }
+@media (max-width: 640px) { .palco .fumetto { left: -120px; font-size: 17px; } }

@@ -95,6 +95,9 @@ const MAIL = 'info@panzarottofood.com';
 
 <main id="top">
   <section class="hero oro">
+    <div class="scintille" aria-hidden="true">
+      @for (s of scintille; track $index) { <i [style.left.%]="s.x" [style.width.px]="s.s" [style.height.px]="s.s" [style.animation-delay.s]="s.d" [style.animation-duration.s]="s.t" [style.--dx]="s.dx + 'px'"></i> }
+    </div>
     <div class="hero-testo">
       <p class="sticker giallo ruota-2">Girarrosto · Braceria · Pompei</p>
       <h1 class="mega">
@@ -111,6 +114,12 @@ const MAIL = 'info@panzarottofood.com';
       </div>
     </div>
     <div class="hero-foto">
+      <div class="raggi" aria-hidden="true"></div>
+      <svg class="fumo" viewBox="0 0 200 160" aria-hidden="true">
+        <path d="M50 160 C30 120 70 100 50 60 S60 10 50 0"/>
+        <path d="M100 160 C80 120 120 100 100 60 S110 10 100 0"/>
+        <path d="M150 160 C130 120 170 100 150 60 S160 10 150 0"/>
+      </svg>
       <div class="polaroid ruota3">
         <span class="nastrino n1"></span><span class="nastrino n2"></span>
         <img src="panaro-due.jpg" alt="Vittorio Cascone regge un Panaro fumante pieno di pollo, salsicce e patate" width="402" height="541">
@@ -124,13 +133,6 @@ const MAIL = 'info@panzarottofood.com';
       <li><b>4,5★</b><span>su <span class="conta" data-to="350">350</span> recensioni Google</span></li>
       <li><b><span class="conta" data-to="50">50</span> mln</b><span>visualizzazioni <em>da verificare</em></span></li>
     </ul>
-    <div class="palco" aria-hidden="true">
-      <div class="impronte"></div>
-      <div class="dino-cammina">
-        <div class="fumetto">ROAAAR!</div>
-        <ng-container [ngTemplateOutlet]="dino"></ng-container>
-      </div>
-    </div>
   </section>
 
   <div class="caution" aria-hidden="true">
@@ -364,6 +366,13 @@ const MAIL = 'info@panzarottofood.com';
         <a class="btn bianco-b" [href]="'mailto:' + mail">{{ mail }}</a>
       </div>
     </div>
+    <div class="palco" aria-hidden="true">
+      <div class="impronte"></div>
+      <div class="dino-cammina">
+        <div class="fumetto">Ci vediamo da Panzarotto!</div>
+        <ng-container [ngTemplateOutlet]="dino"></ng-container>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -382,6 +391,11 @@ export class App implements AfterViewInit, OnDestroy {
   private ctx?: gsap.Context;
   private mm?: gsap.MatchMedia;
   private calmo = false;
+
+  scintille = Array.from({ length: 26 }, () => ({
+    x: Math.random() * 100, s: 3 + Math.random() * 6, d: -Math.random() * 8,
+    t: 5 + Math.random() * 6, dx: (Math.random() - 0.5) * 160,
+  }));
 
   tel = TEL; telHref = TEL_HREF; shop = SHOP; maps = MAPS; mail = MAIL;
 
@@ -465,6 +479,15 @@ export class App implements AfterViewInit, OnDestroy {
           .from('.tondo', { scale: 0, rotate: -180, duration: 1.1, ease: 'back.out(1.6)' }, 0.8)
           .from('.adesivo1, .adesivo2', { scale: 3, opacity: 0, stagger: 0.2, duration: 0.5, ease: 'power4.in' }, 1.1);
 
+        gsap.utils.toArray<SVGPathElement>('.fumo path').forEach((p, i) => {
+          const l = p.getTotalLength();
+          gsap.set(p, { strokeDasharray: `${l * 0.35} ${l}`, strokeDashoffset: l * 1.35, opacity: 0 });
+          gsap.timeline({ repeat: -1, delay: 1 + i * 0.6 })
+            .to(p, { opacity: 0.85, duration: 0.4 })
+            .to(p, { strokeDashoffset: 0, duration: 2.6, ease: 'none' }, 0)
+            .to(p, { opacity: 0, duration: 0.8 }, 1.8);
+        });
+        gsap.to('.raggi', { rotate: 360, duration: 60, repeat: -1, ease: 'none' });
         gsap.to('.tondo', { rotate: 360, duration: 40, repeat: -1, ease: 'none' });
         gsap.to('.adesivo1', { rotate: 10, scale: 1.06, duration: 1.4, yoyo: true, repeat: -1, ease: 'sine.inOut' });
 
@@ -530,14 +553,14 @@ export class App implements AfterViewInit, OnDestroy {
       .to(corpo, { y: -6, duration: 0.16, yoyo: true, repeat: 1, ease: 'sine.inOut' }, '<')
       .call(() => this.impronta(dino, impronte, palco), [], '>-0.02');
     const w = () => palco.clientWidth;
-    gsap.timeline({ repeat: -1, delay: 1.4 })
+    gsap.timeline({ repeat: -1, paused: true, scrollTrigger: { trigger: palco, start: 'top 95%', toggleActions: 'play pause resume pause' } })
       .set(dino, { x: () => w() + 40 })
       .call(() => { passo.play(); })
       .to(dino, { x: () => w() * 0.42, duration: 5.5, ease: 'none' })
       .call(() => { passo.pause(); })
       .to(dino.querySelector('.mascella'), { rotate: 24, svgOrigin: '252 112', duration: 0.15 })
       .fromTo(dino.querySelector('.fumetto'), { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(3)' }, '<')
-      .fromTo('.hero', { x: -5 }, { x: 5, duration: 0.05, repeat: 7, yoyo: true, ease: 'none', clearProps: 'x' }, '<')
+      .fromTo('#contatti', { x: -5 }, { x: 5, duration: 0.05, repeat: 7, yoyo: true, ease: 'none', clearProps: 'x' }, '<')
       .to(dino.querySelector('.mascella'), { rotate: 0, duration: 0.3, ease: 'bounce.out' }, '+=0.9')
       .to(dino.querySelector('.fumetto'), { scale: 0, opacity: 0, duration: 0.25 }, '<')
       .call(() => { passo.play(); })
