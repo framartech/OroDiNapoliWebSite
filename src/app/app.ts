@@ -19,61 +19,23 @@ const MAIL = 'info@panzarottofood.com';
   selector: 'app-root',
   imports: [NgTemplateOutlet],
   template: `
-<!-- Il Pollosauro: pollo arrosto a forma di T-rex, con cosce come gambe e rosmarino come cresta -->
+<!-- Il Pollosauro: il vero pollo allo spiedo di Panzarotto (scontornato dal reel), con luce, vapore e braci -->
 <ng-template #dino>
-  <svg class="dino-svg" viewBox="0 0 400 300" aria-hidden="true">
-    <defs>
-      <radialGradient id="pelle" cx="45%" cy="35%" r="75%">
-        <stop offset="0" stop-color="#ffcf6b"/><stop offset=".35" stop-color="#f0a33a"/><stop offset=".7" stop-color="#c5641a"/><stop offset="1" stop-color="#7a300d"/>
-      </radialGradient>
-      <radialGradient id="pelle2" cx="40%" cy="30%" r="80%">
-        <stop offset="0" stop-color="#e79437"/><stop offset=".6" stop-color="#a94f14"/><stop offset="1" stop-color="#5e230a"/>
-      </radialGradient>
-    </defs>
-    <g class="ombra"><ellipse cx="205" cy="288" rx="120" ry="10" fill="rgba(0,0,0,.28)"/></g>
-    <g class="gamba g2">
-      <ellipse cx="228" cy="200" rx="22" ry="30" fill="url(#pelle2)"/>
-      <rect x="222" y="224" width="12" height="40" rx="5" fill="#ecdcc0"/>
-      <circle cx="221" cy="266" r="8" fill="#ecdcc0"/><circle cx="235" cy="266" r="8" fill="#ecdcc0"/>
-    </g>
-    <g class="corpo">
-      <path class="coda" d="M178 128 Q120 112 30 150 Q60 168 120 178 Q160 182 182 176 Z" fill="url(#pelle)"/>
-      <g class="cresta" fill="#3f7a2a">
-        <ellipse cx="70" cy="140" rx="11" ry="3.5" transform="rotate(-50 70 140)"/>
-        <ellipse cx="100" cy="128" rx="12" ry="3.5" transform="rotate(-60 100 128)"/>
-        <ellipse cx="132" cy="118" rx="13" ry="4" transform="rotate(-70 132 118)"/>
-        <ellipse cx="165" cy="106" rx="14" ry="4" transform="rotate(-80 165 106)"/>
-        <ellipse cx="198" cy="100" rx="14" ry="4" transform="rotate(-90 198 100)"/>
-        <ellipse cx="228" cy="96" rx="13" ry="4" transform="rotate(-100 228 96)"/>
-      </g>
-      <ellipse cx="205" cy="152" rx="78" ry="56" transform="rotate(-14 205 152)" fill="url(#pelle)"/>
-      <g class="croccante" fill="#8a3a0f" opacity=".45">
-        <ellipse cx="180" cy="140" rx="10" ry="5"/><ellipse cx="225" cy="170" rx="13" ry="6"/><ellipse cx="160" cy="168" rx="7" ry="4"/><ellipse cx="240" cy="128" rx="8" ry="4"/>
-      </g>
-      <ellipse cx="190" cy="125" rx="34" ry="12" transform="rotate(-14 190 125)" fill="#fff" opacity=".28"/>
-      <path class="braccio" d="M262 150 Q282 156 286 170 L280 172 Q276 162 262 160 Z" fill="#b5561a"/>
-      <g class="testa">
-        <path d="M232 112 Q236 70 268 60 Q300 50 340 58 Q362 63 360 80 L358 92 L252 112 Z" fill="url(#pelle)"/>
-        <ellipse cx="290" cy="64" rx="22" ry="6" fill="#fff" opacity=".3"/>
-        <g class="denti" fill="#fff8e8">
-          <path d="M300 96 l5 10 l5 -11z"/><path d="M318 94 l5 10 l5 -11z"/><path d="M336 92 l4 9 l5 -10z"/><path d="M282 99 l5 9 l5 -10z"/>
-        </g>
-        <g class="mascella">
-          <path d="M250 112 L350 98 Q356 112 340 120 L262 128 Z" fill="#a94f14"/>
-          <g fill="#fff8e8"><path d="M300 104 l4 -8 l5 8z"/><path d="M320 102 l4 -8 l5 8z"/></g>
-        </g>
-        <circle cx="302" cy="74" r="8" fill="#fff"/><circle class="pupilla" cx="304" cy="75" r="4" fill="#120804"/>
-        <path d="M290 63 L314 66" stroke="#5e230a" stroke-width="4" stroke-linecap="round"/>
-        <circle cx="352" cy="74" r="2.5" fill="#5e230a"/>
-      </g>
-    </g>
-    <g class="gamba g1">
-      <ellipse cx="190" cy="202" rx="25" ry="33" fill="url(#pelle)"/>
-      <ellipse cx="182" cy="192" rx="8" ry="12" fill="#fff" opacity=".25"/>
-      <rect x="184" y="228" width="13" height="40" rx="5" fill="#f6ead2"/>
-      <circle cx="183" cy="270" r="8.5" fill="#f6ead2"/><circle cx="198" cy="270" r="8.5" fill="#f6ead2"/>
-    </g>
-  </svg>
+  <div class="pollo-vero" style="--pollo: url(pollosauro.png)">
+    <div class="alone"></div>
+    <div class="ombra-p"></div>
+    <div class="corpo-p">
+      <img class="carne" src="pollosauro.png" alt="" width="504" height="607" loading="lazy">
+      <div class="lucido"></div>
+      <div class="sugo"></div>
+    </div>
+    <svg class="vapore" viewBox="0 0 200 160" aria-hidden="true">
+      <path d="M60 150 C40 120 80 100 60 70 C45 45 75 30 65 5"/>
+      <path d="M100 150 C120 120 80 95 105 65 C125 40 90 25 100 0"/>
+      <path d="M140 150 C125 118 160 100 140 72 C125 50 155 30 145 8"/>
+    </svg>
+    <div class="braci"></div>
+  </div>
 </ng-template>
 
 <div class="avviso">Anteprima di proposta, non è il sito ufficiale di Panzarotto. I dati segnati <em>da verificare</em> vanno confermati.</div>
@@ -445,22 +407,53 @@ export class App implements AfterViewInit, OnDestroy {
     { src: 'settore.jpg', alt: 'Vittorio al banco con un vassoio di carne', titolo: 'Questo settore' },
   ];
 
-  /** Il Pollosauro grande ruggisce: mascella, onde sonore, fumetto, graffi e scossa. */
+  /** Il Pollosauro grande ruggisce: carica, scatto, onde sonore, schizzi di sugo, graffi e scossa. */
   ruggisci(): void {
     if (this.calmo) return;
     const root = this.host.nativeElement as HTMLElement;
     const palco = root.querySelector('.sauro-palco');
     if (!palco) return;
+    const corpo = palco.querySelector('.corpo-p');
+    this.schizzi(palco.querySelector<HTMLElement>('.pollo-vero')!, 18);
     gsap.timeline()
-      .to(palco.querySelector('.mascella'), { rotate: 26, svgOrigin: '252 112', duration: 0.15, ease: 'power2.out' })
-      .to(palco.querySelector('.testa'), { rotate: -8, svgOrigin: '240 110', duration: 0.15 }, 0)
-      .fromTo(palco.querySelector('.grande-f'), { scale: 0, rotate: -20, opacity: 0 }, { scale: 1, rotate: -6, opacity: 1, duration: 0.4, ease: 'back.out(3)' }, 0)
-      .fromTo(palco.querySelectorAll('.onde i'), { scale: 0.2, opacity: 0.9 }, { scale: 2.4, opacity: 0, stagger: 0.15, duration: 0.9, ease: 'power2.out' }, 0)
-      .fromTo('#pollosauro', { x: -8 }, { x: 8, duration: 0.05, repeat: 9, yoyo: true, ease: 'none', clearProps: 'x' }, 0)
-      .fromTo('#pollosauro .graffi path', { strokeDashoffset: 500 }, { strokeDashoffset: 0, stagger: 0.08, duration: 0.35, ease: 'power3.in' }, 0.1)
-      .to(palco.querySelector('.mascella'), { rotate: 0, duration: 0.4, ease: 'bounce.out' }, 1.1)
-      .to(palco.querySelector('.testa'), { rotate: 0, duration: 0.4 }, 1.1)
+      .to(corpo, { scale: 0.9, rotate: 3, duration: 0.12, ease: 'power2.in' })
+      .to(corpo, { scale: 1.14, rotate: -5, duration: 0.18, ease: 'back.out(4)' })
+      .to(palco.querySelector('.alone'), { opacity: 1, scale: 1.35, duration: 0.2 }, 0.12)
+      .fromTo(palco.querySelector('.grande-f'), { scale: 0, rotate: -20, opacity: 0 }, { scale: 1, rotate: -6, opacity: 1, duration: 0.4, ease: 'back.out(3)' }, 0.12)
+      .fromTo(palco.querySelectorAll('.onde i'), { scale: 0.2, opacity: 0.9 }, { scale: 2.4, opacity: 0, stagger: 0.15, duration: 0.9, ease: 'power2.out' }, 0.12)
+      .fromTo(corpo, { x: -4 }, { x: 4, duration: 0.04, repeat: 15, yoyo: true, ease: 'none' }, 0.3)
+      .fromTo('#pollosauro', { x: -8 }, { x: 8, duration: 0.05, repeat: 9, yoyo: true, ease: 'none', clearProps: 'x' }, 0.12)
+      .fromTo('#pollosauro .graffi path', { strokeDashoffset: 500 }, { strokeDashoffset: 0, stagger: 0.08, duration: 0.35, ease: 'power3.in' }, 0.2)
+      .to(corpo, { scale: 1, rotate: 0, x: 0, duration: 0.6, ease: 'elastic.out(1, 0.5)' }, 1.1)
+      .to(palco.querySelector('.alone'), { opacity: 0.75, scale: 1, duration: 0.6 }, 1.1)
       .to(palco.querySelector('.grande-f'), { scale: 0, opacity: 0, duration: 0.3 }, 1.5);
+  }
+
+  /** Gocce di sugo e scintille che schizzano dal pollo. */
+  private schizzi(box: HTMLElement, n: number): void {
+    const b = box.querySelector<HTMLElement>('.braci');
+    if (!b) return;
+    for (let k = 0; k < n; k++) {
+      const i = document.createElement('i');
+      i.className = k % 3 ? 'goccia' : 'scintilla';
+      b.appendChild(i);
+      const ang = gsap.utils.random(-170, -10) * Math.PI / 180, d = gsap.utils.random(90, 220);
+      gsap.fromTo(i, { x: 0, y: 0, scale: gsap.utils.random(0.6, 1.4), opacity: 1 },
+        { x: Math.cos(ang) * d, y: Math.sin(ang) * d + 120, opacity: 0, duration: gsap.utils.random(0.7, 1.2), ease: 'power2.out', onComplete: () => i.remove() });
+    }
+  }
+
+  /** Braci che salgono di continuo dietro al pollo. */
+  private braci(box: HTMLElement): void {
+    const b = box.querySelector<HTMLElement>('.braci');
+    if (!b) return;
+    gsap.to({}, { duration: 0.28, repeat: -1, onRepeat: () => {
+      const i = document.createElement('i'); i.className = 'brace';
+      b.appendChild(i);
+      gsap.fromTo(i, { x: gsap.utils.random(-90, 90), y: 40, opacity: 0, scale: gsap.utils.random(0.5, 1.2) },
+        { x: '+=' + gsap.utils.random(-40, 40), y: gsap.utils.random(-260, -160), opacity: 1, duration: gsap.utils.random(1.6, 2.6), ease: 'sine.out',
+          keyframes: { opacity: [0, 1, 1, 0] }, onComplete: () => i.remove() });
+    } });
   }
 
   ngAfterViewInit(): void {
@@ -537,31 +530,35 @@ export class App implements AfterViewInit, OnDestroy {
     window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
   }
 
-  /** Il Pollosauro piccolo attraversa la hero: cammina, lascia impronte, si ferma, ruggisce, riparte. */
+  /** Il Pollosauro attraversa il fondo pagina a saltelli: cammina, lascia impronte, si ferma, ruggisce, riparte. */
   private passeggiata(root: HTMLElement): void {
     const dino = root.querySelector<HTMLElement>('.dino-cammina')!;
     const impronte = root.querySelector<HTMLElement>('.impronte')!;
     const palco = root.querySelector<HTMLElement>('.palco')!;
-    const g1 = dino.querySelector('.g1'), g2 = dino.querySelector('.g2'), corpo = dino.querySelector('.corpo');
+    const corpo = dino.querySelector('.corpo-p'), ombra = dino.querySelector('.ombra-p');
     const passo = gsap.timeline({ repeat: -1, paused: true })
-      .fromTo(g1, { rotate: 22 }, { rotate: -22, svgOrigin: '190 185', duration: 0.32, ease: 'sine.inOut' })
-      .fromTo(g2, { rotate: -22 }, { rotate: 22, svgOrigin: '228 185', duration: 0.32, ease: 'sine.inOut' }, 0)
-      .to(corpo, { y: -6, duration: 0.16, yoyo: true, repeat: 1, ease: 'sine.inOut' }, 0)
-      .call(() => this.impronta(dino, impronte, palco), [], 0.3)
-      .to(g1, { rotate: 22, duration: 0.32, ease: 'sine.inOut' })
-      .to(g2, { rotate: -22, duration: 0.32, ease: 'sine.inOut' }, '<')
-      .to(corpo, { y: -6, duration: 0.16, yoyo: true, repeat: 1, ease: 'sine.inOut' }, '<')
-      .call(() => this.impronta(dino, impronte, palco), [], '>-0.02');
+      .to(corpo, { y: -26, rotate: -7, scaleY: 1.04, scaleX: 0.97, duration: 0.2, ease: 'power2.out' })
+      .to(ombra, { scale: 0.7, opacity: 0.35, duration: 0.2, ease: 'power2.out' }, 0)
+      .to(corpo, { y: 0, rotate: 2, scaleY: 0.93, scaleX: 1.06, duration: 0.16, ease: 'power2.in' })
+      .to(ombra, { scale: 1, opacity: 0.6, duration: 0.16, ease: 'power2.in' }, '<')
+      .call(() => this.impronta(dino, impronte, palco))
+      .to(corpo, { y: -26, rotate: 7, scaleY: 1.04, scaleX: 0.97, duration: 0.2, ease: 'power2.out' })
+      .to(ombra, { scale: 0.7, opacity: 0.35, duration: 0.2, ease: 'power2.out' }, '<')
+      .to(corpo, { y: 0, rotate: -2, scaleY: 0.93, scaleX: 1.06, duration: 0.16, ease: 'power2.in' })
+      .to(ombra, { scale: 1, opacity: 0.6, duration: 0.16, ease: 'power2.in' }, '<')
+      .call(() => this.impronta(dino, impronte, palco));
     const w = () => palco.clientWidth;
     gsap.timeline({ repeat: -1, paused: true, scrollTrigger: { trigger: palco, start: 'top 95%', toggleActions: 'play pause resume pause' } })
       .set(dino, { x: () => w() + 40 })
       .call(() => { passo.play(); })
       .to(dino, { x: () => w() * 0.42, duration: 5.5, ease: 'none' })
       .call(() => { passo.pause(); })
-      .to(dino.querySelector('.mascella'), { rotate: 24, svgOrigin: '252 112', duration: 0.15 })
+      .to(corpo, { y: 0, rotate: 0, scaleX: 1, scaleY: 1, duration: 0.15 })
+      .to(corpo, { scale: 1.15, rotate: -6, duration: 0.18, ease: 'back.out(4)' })
+      .call(() => this.schizzi(dino.querySelector<HTMLElement>('.pollo-vero')!, 10), [], '<')
       .fromTo(dino.querySelector('.fumetto'), { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: 'back.out(3)' }, '<')
       .fromTo('#contatti', { x: -5 }, { x: 5, duration: 0.05, repeat: 7, yoyo: true, ease: 'none', clearProps: 'x' }, '<')
-      .to(dino.querySelector('.mascella'), { rotate: 0, duration: 0.3, ease: 'bounce.out' }, '+=0.9')
+      .to(corpo, { scale: 1, rotate: 0, duration: 0.5, ease: 'elastic.out(1, 0.5)' }, '+=0.9')
       .to(dino.querySelector('.fumetto'), { scale: 0, opacity: 0, duration: 0.25 }, '<')
       .call(() => { passo.play(); })
       .to(dino, { x: -260, duration: 5.5, ease: 'none' })
@@ -576,13 +573,19 @@ export class App implements AfterViewInit, OnDestroy {
     i.style.left = x + 'px';
     impronte.appendChild(i);
     gsap.fromTo(i, { scale: 1.6, opacity: 0.9 }, { scale: 1, opacity: 0, duration: 2.4, ease: 'power2.in', onComplete: () => i.remove() });
+    for (let k = 0; k < 3; k++) {
+      const p = document.createElement('b'); p.className = 'polvere'; p.style.left = x + 'px';
+      impronte.appendChild(p);
+      gsap.fromTo(p, { x: 0, y: 0, scale: 0.4, opacity: 0.7 }, { x: gsap.utils.random(-50, 50), y: gsap.utils.random(-30, -10), scale: gsap.utils.random(1.4, 2.2), opacity: 0, duration: 0.9, ease: 'power2.out', onComplete: () => p.remove() });
+    }
   }
 
-  /** Il Pollosauro grande respira, muove la coda e sbatte l'occhio. */
+  /** Il Pollosauro grande galleggia sulla brace, con alone caldo e braci che salgono. */
   private idle(box: HTMLElement): void {
-    gsap.to(box.querySelector('.corpo'), { scaleY: 1.03, svgOrigin: '200 200', duration: 1.4, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-    gsap.to(box.querySelector('.coda'), { rotate: -6, svgOrigin: '180 150', duration: 1.1, yoyo: true, repeat: -1, ease: 'sine.inOut' });
-    gsap.to(box.querySelector('.pupilla'), { attr: { r: 0.6 }, duration: 0.08, repeat: -1, repeatDelay: 3.2, yoyo: true });
+    gsap.to(box.querySelector('.corpo-p'), { y: -10, rotate: 1.5, duration: 1.6, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+    gsap.to(box.querySelector('.ombra-p'), { scale: 0.88, opacity: 0.45, duration: 1.6, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+    gsap.to(box.querySelector('.alone'), { opacity: 0.95, scale: 1.08, duration: 0.9, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+    this.braci(box);
   }
 
   ngOnDestroy(): void { this.mm?.revert(); this.ctx?.revert(); }
