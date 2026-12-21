@@ -82,7 +82,7 @@ const MAIL = 'info@panzarottofood.com';
   </div>
 </ng-template>
 
-<div class="avviso">Anteprima di proposta, non è il sito ufficiale di Panzarotto. I dati segnati <em>da verificare</em> vanno confermati.</div>
+<div class="avviso">Anteprima di proposta, non è il sito ufficiale di Panzarotto. I dati segnati <em>da verificare</em> vanno confermati. Le persone nelle immagini sono avatar di esempio: nel sito vero andranno le vostre foto.</div>
 
 <header class="nav">
   <a class="marchio" href="#top" aria-label="Panzarotto Food & Bracery, torna su">
@@ -128,7 +128,7 @@ const MAIL = 'info@panzarottofood.com';
       </svg>
       <div class="polaroid ruota3">
         <span class="nastrino n1"></span><span class="nastrino n2"></span>
-        <img src="panaro-due.jpg" alt="Vittorio Cascone regge un Panaro fumante pieno di pollo, salsicce e patate" width="402" height="541">
+        <img src="panaro-due.jpg" alt="Avatar di esempio: il pizzaiolo regge un Panaro fumante pieno di pollo, salsicce e patate" width="402" height="541">
       </div>
       <img class="tondo" src="panaro-bianco.jpg" alt="Il Panaro da vicino: cesto di impasto, patate, cheddar, salsicce e wurstel" width="580" height="564">
       <span class="sticker rosso adesivo1">Fino a tappo!</span>
@@ -206,7 +206,7 @@ const MAIL = 'info@panzarottofood.com';
   <section id="patate" class="sezione oro patatoso">
     <div class="patate-griglia">
       <div class="patate-foto rivela">
-        <img src="abbondanza.jpg" alt="Vittorio riempie i Panari di patate al forno davanti allo spiedo" width="402" height="541" loading="lazy">
+        <img src="abbondanza.jpg" alt="Avatar di esempio: il pizzaiolo riempie i Panari di patate al forno davanti allo spiedo" width="402" height="541" loading="lazy">
         <img class="seconda" src="panaro-patate.jpg" alt="Panaro con patate dorate, bacon e wurstel" width="402" height="541" loading="lazy">
         <span class="sticker rosso adesivo3">100% oro</span>
       </div>
@@ -276,7 +276,7 @@ const MAIL = 'info@panzarottofood.com';
         </div>
         <p class="nota scura">Zone e orari della consegna a domicilio: <em>da verificare</em>.</p>
       </div>
-      <div class="box-foto rivela"><span class="nastrino"></span><img src="box-arrivando.jpg" alt="Vittorio mostra la box arancione O'Panaro a casa tua" width="402" height="541" loading="lazy"></div>
+      <div class="box-foto rivela"><span class="nastrino"></span><img src="box-arrivando.jpg" alt="Avatar di esempio: il pizzaiolo mostra la box arancione O'Panaro a casa tua" width="402" height="541" loading="lazy"></div>
     </div>
   </section>
 
@@ -320,7 +320,7 @@ const MAIL = 'info@panzarottofood.com';
         <p class="nota">Indirizzo e telefono letti sulle box: <em>da verificare</em> se è una sede aperta al pubblico.</p>
       </article>
       <article class="sede rivela arrivo">
-        <img src="scafati.jpg" alt="Vittorio nel cantiere della nuova sede di Scafati" width="402" height="541" loading="lazy">
+        <img src="scafati.jpg" alt="Avatar di esempio: il pizzaiolo nel cantiere della nuova sede di Scafati" width="402" height="541" loading="lazy">
         <div>
           <span class="sticker rosso">Stiamo arrivando</span>
           <h3>Scafati</h3>
@@ -384,7 +384,7 @@ const MAIL = 'info@panzarottofood.com';
 
 <footer class="piede">
   <div class="piede-marchio"><img src="logo.png" alt="" width="44" height="60"><span><b>Panzarotto</b> Food &amp; Bracery · Panzarotto s.r.l.s. · Via Provinciale Ripuaria 133, Pompei</span></div>
-  <p>Anteprima realizzata da <b>Framartech Cloud Solutions</b>. Foto e marchio appartengono a Panzarotto e a Vittorio Cascone.</p>
+  <p>Anteprima realizzata da <b>Framartech Cloud Solutions</b>. Marchio e foto del cibo appartengono a Panzarotto. Personaggi: avatar Avataaars di Pablo Stanley (uso libero), solo come esempio.</p>
 </footer>
 
 <a class="fab" [href]="telHref" aria-label="Chiama Panzarotto">
@@ -414,25 +414,25 @@ export class App implements AfterViewInit, OnDestroy {
   ];
 
   panaroFoto: Reel[] = [
-    { src: 'panaro-live.jpg', alt: 'Vittorio presenta un Panaro durante una diretta', titolo: 'Panaro live' },
-    { src: 'panaro-12.jpg', alt: 'Panaro gigante per dodici persone', titolo: 'Per 12 persone' },
+    { src: 'panaro-live.jpg', alt: 'Avatar di esempio: il pizzaiolo presenta un Panaro durante una diretta', titolo: 'Panaro live' },
+    { src: 'panaro-12.jpg', alt: 'Avatar di esempio: Panaro gigante per dodici persone', titolo: 'Per 12 persone' },
     { src: 'impasto.jpg', alt: 'Cesti di impasto appena sfornati pronti da riempire', titolo: 'Il cesto appena sfornato' },
-    { src: 'panaro-challenge.jpg', alt: 'Vittorio lancia la Panaro challenge a un ragazzo', titolo: 'Panaro challenge' },
+    { src: 'panaro-challenge.jpg', alt: 'Avatar di esempio: il pizzaiolo lancia la Panaro challenge a un ragazzo', titolo: 'Panaro challenge' },
   ];
 
   sauroFoto: Reel[] = [
-    { src: 'torna-panaro.jpg', alt: 'Vittorio alza un pollo intero sul forchettone', titolo: 'Sganciato dallo spiedo' },
-    { src: 'spiedo-forchetta.jpg', alt: 'Pollo arrosto dorato sul forchettone accanto a Vittorio', titolo: 'Taglia XXL' },
-    { src: 'padre-figlio.jpg', alt: 'Un bambino guarda il pollo allo spiedo alzato da Vittorio', titolo: 'Anche i piccoli lo vogliono' },
+    { src: 'torna-panaro.jpg', alt: 'Avatar di esempio: il pizzaiolo alza un pollo intero sul forchettone', titolo: 'Sganciato dallo spiedo' },
+    { src: 'spiedo-forchetta.jpg', alt: 'Avatar di esempio: Pollo arrosto dorato sul forchettone accanto a il pizzaiolo', titolo: 'Taglia XXL' },
+    { src: 'padre-figlio.jpg', alt: 'Avatar di esempio: Un bambino guarda il pollo allo spiedo alzato da il pizzaiolo', titolo: 'Anche i piccoli lo vogliono' },
   ];
 
   piatti: Piatto[] = [
-    { titolo: 'Il Panaro', tag: 'Signature', foto: 'geolier.jpg', alt: 'Panaro pieno di pollo e salsicce tenuto da due persone', testo: 'Cesto di impasto, pollo allo spiedo intero, patate, salsicce, wurstel, bacon e cheddar.' },
-    { titolo: 'Pollo allo spiedo', foto: 'pollo-tagliato.jpg', alt: 'Vittorio davanti alle file di polli allo spiedo', testo: 'Girato per ore sulla brace, tagliato al momento "in 2 secondi". Intero o a metà, con patate.' },
-    { titolo: 'Panuozzo porchetta', tag: 'Artigianale', foto: 'porchetta.jpg', alt: 'Vittorio regge una teglia di porchetta artigianale', testo: 'Porchetta fatta in casa dentro il panuozzo caldo.' },
+    { titolo: 'Il Panaro', tag: 'Signature', foto: 'geolier.jpg', alt: 'Avatar di esempio: Panaro pieno di pollo e salsicce tenuto da due persone', testo: 'Cesto di impasto, pollo allo spiedo intero, patate, salsicce, wurstel, bacon e cheddar.' },
+    { titolo: 'Pollo allo spiedo', foto: 'pollo-tagliato.jpg', alt: 'Avatar di esempio: il pizzaiolo davanti alle file di polli allo spiedo', testo: 'Girato per ore sulla brace, tagliato al momento "in 2 secondi". Intero o a metà, con patate.' },
+    { titolo: 'Panuozzo porchetta', tag: 'Artigianale', foto: 'porchetta.jpg', alt: 'Avatar di esempio: il pizzaiolo regge una teglia di porchetta artigianale', testo: 'Porchetta fatta in casa dentro il panuozzo caldo.' },
     { titolo: 'Panuozzo Snoopy', tag: 'Artigianale', foto: 'snoopy.jpg', alt: 'Panuozzo lungo con wurstel e patatine', testo: 'Wurstel, patatine e tutto quello che ci sta. Ingredienti esatti da verificare.' },
-    { titolo: 'Friggitoria', foto: 'aggressiva.jpg', alt: 'Vittorio con una Pepsi e un vassoio di fritti', testo: 'Crocchè, arancini e frittatine, anche in formato maxi.' },
-    { titolo: 'Pizzeria', foto: 'serata-full.jpg', alt: 'Il locale pieno durante una serata', testo: 'Dal forno della casa: margherita e pizze classiche. Carta delle pizze da verificare.' },
+    { titolo: 'Friggitoria', foto: 'aggressiva.jpg', alt: 'Avatar di esempio: il pizzaiolo con una Pepsi e un vassoio di fritti', testo: 'Crocchè, arancini e frittatine, anche in formato maxi.' },
+    { titolo: 'Pizzeria', foto: 'serata-full.jpg', alt: 'Avatar di esempio: Il locale pieno durante una serata', testo: 'Dal forno della casa: margherita e pizze classiche. Carta delle pizze da verificare.' },
   ];
 
   promo: Promo[] = [
@@ -442,13 +442,13 @@ export class App implements AfterViewInit, OnDestroy {
   ];
 
   reels: Reel[] = [
-    { src: 'sono-io.jpg', alt: 'Vittorio indica la camera in polo rossa', titolo: 'Sono io' },
-    { src: 're-street-food.jpg', alt: 'Vittorio con le pinze davanti allo spiedo', titolo: 'Il re dello street food' },
-    { src: 'numero-1.jpg', alt: 'Vittorio davanti ai polli allo spiedo', titolo: 'Numero 1' },
-    { src: 'ruota.jpg', alt: 'Vittorio vestito da giostraio davanti allo spiedo', titolo: 'Ruota panoramica' },
-    { src: 'del-pollo.jpg', alt: 'Vittorio in polo rossa con un cesto di impasto', titolo: 'Del pollo' },
-    { src: 'live-ep2.jpg', alt: 'Vittorio taglia il pollo durante una serata live', titolo: 'Serata live' },
-    { src: 'settore.jpg', alt: 'Vittorio al banco con un vassoio di carne', titolo: 'Questo settore' },
+    { src: 'sono-io.jpg', alt: 'Avatar di esempio: il pizzaiolo indica la camera in polo rossa', titolo: 'Sono io' },
+    { src: 're-street-food.jpg', alt: 'Avatar di esempio: il pizzaiolo con le pinze davanti allo spiedo', titolo: 'Il re dello street food' },
+    { src: 'numero-1.jpg', alt: 'Avatar di esempio: il pizzaiolo davanti ai polli allo spiedo', titolo: 'Numero 1' },
+    { src: 'ruota.jpg', alt: 'Avatar di esempio: il pizzaiolo vestito da giostraio davanti allo spiedo', titolo: 'Ruota panoramica' },
+    { src: 'del-pollo.jpg', alt: 'Avatar di esempio: il pizzaiolo in polo rossa con un cesto di impasto', titolo: 'Del pollo' },
+    { src: 'live-ep2.jpg', alt: 'Avatar di esempio: il pizzaiolo taglia il pollo durante una serata live', titolo: 'Serata live' },
+    { src: 'settore.jpg', alt: 'Avatar di esempio: il pizzaiolo al banco con un vassoio di carne', titolo: 'Questo settore' },
   ];
 
   /** Il Pollosauro grande ruggisce: carica, scatto, onde sonore, schizzi di sugo, graffi e scossa. */
